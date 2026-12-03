@@ -105,16 +105,16 @@ export default function BookPage({ params }: { params: { slug: string } }) {
               >
                 Buy direct from Consonance →
               </a>
-              <a
+              {book.checkoutUrl && <a
                 className="book-details"
                 href={book.checkoutUrl}
                 target="_blank"
                 rel="noreferrer"
               >
                 Or buy through Lulu ↗
-              </a>
+              </a>}
             </div>
-          ) : (
+          ) : book.checkoutUrl ? (
             <a
               className="product-buy"
               href={book.checkoutUrl}
@@ -123,7 +123,7 @@ export default function BookPage({ params }: { params: { slug: string } }) {
             >
               Buy through Lulu ↗
             </a>
-          )}
+          ) : null}
         </div>
       </section>
       <script

@@ -188,16 +188,16 @@ export default function HomePage() {
                   <span>Eric J. Finkley</span>
                   <strong>{book.priceLabel}</strong>
                   <div className="book-actions">
-                    <a className="book-details" href={"/store/books/" + book.slug}>Description + buy →</a>
+                    <a className="book-details" href={"/store/books/" + book.slug}>{book.checkoutUrl || hasDirectCommerce(book.slug) ? "Description + buy →" : "Book details →"}</a>
                     {hasDirectCommerce(book.slug) ? (
                       <a className="book-buy" href={directCommerceUrl(book.slug)}>
                         Buy direct
                       </a>
-                    ) : (
+                    ) : book.checkoutUrl ? (
                       <a className="book-buy" href={book.checkoutUrl} target="_blank" rel="noreferrer">
                         Buy through Lulu
                       </a>
-                    )}
+                    ) : null}
                   </div>
                 </div>
               </article>

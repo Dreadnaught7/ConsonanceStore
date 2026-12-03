@@ -46,7 +46,7 @@ export default function BookPage({ params }: { params: { slug: string } }) {
               {book.description.split("\n\n").map((p) => <p key={p}>{p}</p>)}
             </div>
             <div className="book-detail-actions">
-              <BuyLink slug={book.slug} href={book.checkoutUrl} />
+              {book.checkoutUrl && <BuyLink slug={book.slug} href={book.checkoutUrl} />}
               <span>{book.priceLabel}</span>
             </div>
             {uncrossed ? (

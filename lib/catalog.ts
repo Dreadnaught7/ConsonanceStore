@@ -5,7 +5,7 @@ export type StoreProduct = {
   format: string;
   priceLabel: string;
   description: string;
-  checkoutUrl: string;
+  checkoutUrl?: string;
   buyButtonId?: string;
   buyButtonVariant?: "button-only" | "product-showcase";
   coverImage: string;
@@ -80,15 +80,11 @@ export const STORE_PRODUCTS: StoreProduct[] = [
     name: "TILL WE MEET",
     subtitle: "A Novel",
     format: "Paperback · US Trade 6 × 9 · 227 pages · Lulu Direct",
-    priceLabel: "Lulu Direct",
+    priceLabel: "Ordering temporarily unavailable",
     category: "fiction",
     coverImage: "/covers/till-we-meet.webp",
     description: "Across decades in New York City, Simone Carter and Malcolm Johnson repeatedly pass through the same schools, neighborhoods, relationships, workplaces, hospitals, and ordinary afternoons without truly meeting. Their earlier loves, children, work, grief, and choices are not detours from the story; they are what make the eventual meeting matter. TILL WE MEET is a life-spanning romance about timing, memory, becoming, and two people learning that proximity was never the same thing as readiness.",
-    checkoutUrl: "https://svc.lulu.com/?items=ad1af7f6-f5b9-4bc4-858f-29c66efa43be",
-    buyButtonId: "ad1af7f6-f5b9-4bc4-858f-29c66efa43be",
-    buyButtonVariant: "product-showcase",
     provider: "lulu",
-    providerProjectId: "m2v6mkz",
     titleId: "CP-BK-TWM-001",
     pageCount: 227,
     availableForDirectCheckout: false,
