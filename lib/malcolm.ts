@@ -1,6 +1,6 @@
 import type { StoreProduct } from "@/lib/catalog";
 
-const MALCOLM_COVER = "https://gvpbolcmawwjufuvjmqa.supabase.co/storage/v1/object/public/lulu-print-files/Before_the_Bullet_The_Means_They_Feared_FRONT_COVER.jpg";
+const MALCOLM_COVER = "/covers/before-the-bullet-the-means-they-feared.webp";
 
 export const MALCOLM_PRODUCT: StoreProduct = {
   slug: "before-the-bullet-the-means-they-feared",
