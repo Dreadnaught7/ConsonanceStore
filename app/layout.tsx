@@ -9,14 +9,14 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://consonanceintelligence.com/store"),
   openGraph: {
     title: "Consonance Publishing",
-    description: "Books, research, memory, culture, and ideas for a more human tomorrow.",
+    description: "Understanding Changes Everything. Books, research, memory, culture, and ideas for a more human tomorrow.",
     type: "website",
     siteName: "Consonance Publishing",
   },
   twitter: {
     card: "summary_large_image",
     title: "Consonance Publishing",
-    description: "Books, research, memory, culture, and ideas for a more human tomorrow.",
+    description: "Understanding Changes Everything. Books, research, memory, culture, and ideas for a more human tomorrow.",
   },
   authors: [{ name: "Eric J. Finkley" }],
   creator: "Eric J. Finkley",

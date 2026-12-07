@@ -55,9 +55,7 @@ export default function PressPage() {
           <p className="eyebrow">PUBLICITY POSTURE</p>
           <h2>Work-centered by design.</h2>
           <p>
-            Consonance does not operate as a personality-driven imprint. Written Q&A, project review,
-            excerpts, source and methodology notes, review copies, library and classroom discussions,
-            and focused institutional conversations are preferred. Live interviews are selective.
+            Consonance welcomes thoughtful interviews with its founder, Eric J. Finkley, alongside written Q&A, project reviews, excerpts, source and methodology notes, review copies, and library, classroom and institutional discussions. Our work and its human purpose remain central.
           </p>
         </section>
 

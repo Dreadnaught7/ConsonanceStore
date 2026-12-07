@@ -77,7 +77,7 @@ export default function HomePage() {
             <ConsonanceMark />
             <span className="brand-copy">
               <b>CONSONANCE</b>
-              <small>IDEAS FOR A MORE HUMAN TOMORROW</small>
+              <small>UNDERSTANDING CHANGES EVERYTHING.</small>
             </span>
           </a>
 
@@ -121,7 +121,8 @@ export default function HomePage() {
               and what comes next.
             </p>
             <div className="hero-actions">
-              <a className="button primary" href="#reader-list">Join the reader list →</a>
+              <a className="button primary" href="#books">Explore the books</a>
+              <a className="button ghost" href="#reader-list">Join the reader list →</a>
               <a className="button ghost" href="/store/press">Press + review room</a>
             </div>
           </div>
@@ -197,7 +198,7 @@ export default function HomePage() {
                       <a className="book-buy" href={book.checkoutUrl} target="_blank" rel="noreferrer">
                         Buy through Lulu
                       </a>
-                    ) : null}
+                    ) : book.slug === "till-we-meet" ? <a className="book-details" href="mailto:EJFinkley@ConsonanceIntelligence.com?subject=Till%20We%20Meet%20availability">Ask about availability</a> : null}
                   </div>
                 </div>
               </article>
@@ -260,7 +261,7 @@ export default function HomePage() {
             <ConsonanceMark />
             <span className="brand-copy">
               <b>CONSONANCE</b>
-              <small>IDEAS FOR A MORE HUMAN TOMORROW</small>
+              <small>UNDERSTANDING CHANGES EVERYTHING.</small>
             </span>
           </div>
 
