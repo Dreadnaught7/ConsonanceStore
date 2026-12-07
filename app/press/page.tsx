@@ -2,7 +2,7 @@ import Link from "next/link";
 import { getStoreProducts } from "@/lib/store-products";
 
 export const metadata = {
-  title: "Press & Review Room | Consonance Publishing",
+  title: "Press & Review Room",
   description: "Media, review, library, classroom, rights, and institutional information for Consonance Publishing.",
 };
 

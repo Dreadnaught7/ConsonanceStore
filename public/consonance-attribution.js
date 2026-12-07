@@ -1,3 +1,4 @@
+(()=>{
 const ENDPOINT = "https://gvpbolcmawwjufuvjmqa.supabase.co/functions/v1/site-attribution";
 
 function uuid() {
@@ -21,17 +22,18 @@ function siteArea(path) {
   return "main";
 }
 
-function params() {
+function readTouch() {
   const q = new URLSearchParams(location.search);
   const ref = document.referrer;
-  const refHost = safeHost(ref);
+  const rawRefHost = safeHost(ref);
+  const refHost = rawRefHost && rawRefHost !== location.hostname && rawRefHost !== "consonanceintelligence.com" && !rawRefHost.endsWith(".consonanceintelligence.com") ? rawRefHost : null;
   let source = q.get("utm_source");
   let medium = q.get("utm_medium");
-  if (!source && refHost) {
-    source = refHost.includes("facebook") ? "facebook" :
-      refHost.includes("tiktok") ? "tiktok" :
-      refHost.includes("google") ? "google" :
-      refHost.includes("bing") ? "bing" : refHost;
+  if (!source && refHost && refHost !== location.hostname && !refHost.endsWith(".consonanceintelligence.com") && refHost !== "consonanceintelligence.com") {
+    source = (refHost === "facebook.com" || refHost.endsWith(".facebook.com") || refHost === "fb.com" || refHost.endsWith(".fb.com")) ? "facebook" :
+      (refHost === "tiktok.com" || refHost.endsWith(".tiktok.com")) ? "tiktok" :
+      (refHost === "google.com" || refHost.endsWith(".google.com")) ? "google" :
+      (refHost === "bing.com" || refHost.endsWith(".bing.com")) ? "bing" : refHost;
     medium = medium || "referral";
   }
   if (!source) { source = "direct"; medium = medium || "none"; }
@@ -51,18 +53,64 @@ function getSession() {
     if (!id) {
       id = uuid();
       sessionStorage.setItem("consonance_session_id", id);
-      sessionStorage.setItem("consonance_landing_path", location.pathname + location.search);
+      sessionStorage.setItem("consonance_landing_path", safePath(location.href));
     }
     return {
       id,
-      landing: sessionStorage.getItem("consonance_landing_path") || (location.pathname + location.search)
+      landing: safePath(sessionStorage.getItem("consonance_landing_path") || location.href)
     };
   } catch {
-    return { id: uuid(), landing: location.pathname + location.search };
+    return { id: uuid(), landing: safePath(location.href) };
   }
 }
 
 const session = getSession();
+const ATTR_KEY = "consonance_first_touch_v1";
+const permittedFields = ["referrer_host","source","medium","campaign","content","term"];
+function cleanTouch(value) {
+  if (!value || typeof value !== "object" || !value.source) return null;
+  return Object.fromEntries(permittedFields.map(k => [k, typeof value[k] === "string" ? value[k].slice(0,200) : null]));
+}
+function getFirstTouch() {
+  let stored;
+  try { stored = cleanTouch(JSON.parse(sessionStorage.getItem(ATTR_KEY) || "null")); } catch {}
+  if (stored) return stored;
+  // Recover tagged landing URLs from sessions opened before this version.
+  const current = cleanTouch(readTouch());
+  let first = current;
+  try {
+    const landing = new URL(session.landing, location.origin);
+    const q = landing.searchParams;
+    if (q.get("utm_source")) first = cleanTouch({
+      referrer_host: current?.referrer_host, source: q.get("utm_source"),
+      medium: q.get("utm_medium"), campaign: q.get("utm_campaign"),
+      content: q.get("utm_content"), term: q.get("utm_term")
+    });
+  } catch {}
+  try { sessionStorage.setItem(ATTR_KEY, JSON.stringify(first)); } catch {}
+  return first;
+}
+const firstTouch = getFirstTouch();
+function params() { return firstTouch || readTouch(); }
+function safePath(value) {
+  try {
+    const url = new URL(value, location.origin);
+    const q = new URLSearchParams();
+    for (const k of ["utm_source","utm_medium","utm_campaign","utm_content","utm_term"]) {
+      const v = url.searchParams.get(k);
+      if (v) q.set(k, v.slice(0,200));
+    }
+    const path = url.pathname.startsWith("/go/") ? "/go/[redacted]" : url.pathname;
+    return path + (q.size ? "?" + q.toString() : "");
+  } catch { return "/"; }
+}
+globalThis.ConsonanceJourney = Object.freeze({
+  getAttribution: () => ({...params(), session_id: session.id}),
+  intakeReceived: id => {
+    if (typeof id === "string" && /^[A-Za-z0-9_-]{8,128}$/.test(id))
+      send("intake_received", { intake_id: id });
+  }
+});
 let lastPath = "";
 let pageViewId = uuid();
 
@@ -71,8 +119,8 @@ function send(event_name, metadata = {}) {
   const payload = {
     event_name,
     site_area: siteArea(location.pathname),
-    landing_path: session.landing,
-    current_path: current,
+    landing_path: safePath(session.landing),
+    current_path: safePath(current),
     session_id: session.id,
     page_view_id: pageViewId,
     ...params(),
@@ -121,11 +169,13 @@ document.addEventListener("click", event => {
   try { url = new URL(target.href, location.href); } catch { return; }
   const sameSite = url.hostname === location.hostname ||
     (url.hostname.endsWith("consonanceintelligence.com") && location.hostname.endsWith("consonanceintelligence.com"));
-  const isBuy = /lulu|checkout|square|buy|svc\.lulu/i.test(url.href) || /buy|purchase/i.test(target.textContent || "");
+  const isBuy = /(^|\.)(stripe\.com|square\.site|squareup\.com|lulu\.com)$/.test(url.hostname) || /\/(checkout|buy|book)\//i.test(url.pathname) || /\b(buy|purchase|checkout)\b/i.test(target.textContent || "");
   const eventName = isBuy ? "purchase_click" : (sameSite ? "internal_click" : "outbound_click");
   send(eventName, {
-    href: url.pathname + url.search,
+    href: safePath(url.href),
     host: url.hostname,
     label: (target.textContent || "").trim().slice(0, 160)
   });
 }, { capture: true });
+
+})();
