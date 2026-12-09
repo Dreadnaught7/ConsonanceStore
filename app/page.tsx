@@ -9,7 +9,7 @@ import { HAMPTON_PRODUCT } from "@/lib/hampton";
 import { REEDS_PRODUCT } from "@/lib/reeds";
 import { storeAsset } from "@/lib/store-asset";
 import { NewsletterSignup } from "@/components/NewsletterSignup";
-import { hasDirectCommerce } from "@/lib/direct-commerce";
+import { preferDirectCommerce } from "@/lib/direct-commerce";
 
 const HERO_IMAGE = "https://images.unsplash.com/photo-1432183163557-d2779f981bd3?auto=format&fit=crop&q=88&w=2400";
 
@@ -190,8 +190,8 @@ export default function HomePage() {
                   <span>Eric J. Finkley</span>
                   <strong>{book.priceLabel}</strong>
                   <div className="book-actions">
-                    <a className="book-details" href={"/store/books/" + book.slug}>{book.checkoutUrl || hasDirectCommerce(book.slug) ? "Description + buy →" : "Book details →"}</a>
-                    {hasDirectCommerce(book.slug) ? (
+                    <a className="book-details" href={"/store/books/" + book.slug}>{book.checkoutUrl || preferDirectCommerce(book.slug) ? "Description + buy →" : "Book details →"}</a>
+                    {preferDirectCommerce(book.slug) ? (
                       <a className="book-buy" href={purchaseReferralUrl(book.slug, "catalog", true)}>
                         Buy direct
                       </a>

@@ -19,3 +19,10 @@ export function hasDirectCommerce(slug: string) {
 export function directCommerceUrl(slug: string) {
   return `${CONSONANCE_COMMERCE_BASE}/book/${encodeURIComponent(slug)}`;
 }
+
+// Temporary sales-continuity hold: commerce worker redirects all seven existing book routes to Lulu.
+// Preserve hasDirectCommerce for legacy referral URLs; restore preference only after print-source qualification.
+export function preferDirectCommerce(slug: string) {
+  const printSourcesQualified = false;
+  return printSourcesQualified && hasDirectCommerce(slug);
+}
