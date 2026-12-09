@@ -1,6 +1,6 @@
-import { purchaseReferralUrl } from "@/lib/purchase-referrals";
 // Deployment refresh: live Vercel sync
 "use client";
+import { purchaseReferralUrl } from "@/lib/purchase-referrals";
 
 import React, { useEffect, useRef } from "react";
 import { STORE_PRODUCTS } from "@/lib/catalog";
