@@ -1,3 +1,4 @@
+import { purchaseReferralUrl } from "@/lib/purchase-referrals";
 import { notFound } from "next/navigation";
 import { getProduct, STORE_PRODUCTS } from "@/lib/catalog";
 import { storeAsset } from "@/lib/store-asset";
@@ -46,7 +47,7 @@ export default function BookPage({ params }: { params: { slug: string } }) {
               {book.description.split("\n\n").map((p) => <p key={p}>{p}</p>)}
             </div>
             <div className="book-detail-actions">
-              {book.checkoutUrl && <BuyLink slug={book.slug} href={book.checkoutUrl} />}
+              {book.checkoutUrl && <BuyLink slug={book.slug} href={purchaseReferralUrl(book.slug, "book")} />}
               <span>{book.priceLabel}</span>
             </div>
             {uncrossed ? (

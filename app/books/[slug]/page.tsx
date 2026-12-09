@@ -1,10 +1,11 @@
+import { purchaseReferralUrl } from "@/lib/purchase-referrals";
 import React from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { getStoreProduct, getStoreProducts } from "@/lib/store-products";
 import { storeAsset } from "@/lib/store-asset";
-import { directCommerceUrl, hasDirectCommerce } from "@/lib/direct-commerce";
+import { hasDirectCommerce } from "@/lib/direct-commerce";
 
 export function generateStaticParams() {
   return getStoreProducts().map((book) => ({ slug: book.slug }));
@@ -101,23 +102,23 @@ export default function BookPage({ params }: { params: { slug: string } }) {
             <div className="book-actions">
               <a
                 className="product-buy"
-                href={directCommerceUrl(book.slug)}
+                href={purchaseReferralUrl(book.slug, "book", true)}
               >
                 Buy direct from Consonance →
               </a>
               {book.checkoutUrl && <a
                 className="book-details"
-                href={book.slug === "till-we-meet" ? "/store/api/purchase/till-we-meet/book" : book.checkoutUrl}
+                href={purchaseReferralUrl(book.slug, "book")}
                 target="_blank"
                 rel="noreferrer"
               >
-                Or buy through Lulu ↗
+                {book.slug === "grounds-harlem" ? "Or buy through Lulu ($21.99)" : "Or buy through Lulu"} ↗
               </a>}
             </div>
           ) : book.checkoutUrl ? (
             <a
               className="product-buy"
-              href={book.slug === "till-we-meet" ? "/store/api/purchase/till-we-meet/book" : book.checkoutUrl}
+              href={purchaseReferralUrl(book.slug, "book")}
               target="_blank"
               rel="noreferrer"
             >

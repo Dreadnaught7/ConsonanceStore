@@ -1,3 +1,4 @@
+import { purchaseReferralUrl } from "@/lib/purchase-referrals";
 // Deployment refresh: live Vercel sync
 "use client";
 
@@ -8,7 +9,7 @@ import { HAMPTON_PRODUCT } from "@/lib/hampton";
 import { REEDS_PRODUCT } from "@/lib/reeds";
 import { storeAsset } from "@/lib/store-asset";
 import { NewsletterSignup } from "@/components/NewsletterSignup";
-import { directCommerceUrl, hasDirectCommerce } from "@/lib/direct-commerce";
+import { hasDirectCommerce } from "@/lib/direct-commerce";
 
 const HERO_IMAGE = "https://images.unsplash.com/photo-1432183163557-d2779f981bd3?auto=format&fit=crop&q=88&w=2400";
 
@@ -191,11 +192,11 @@ export default function HomePage() {
                   <div className="book-actions">
                     <a className="book-details" href={"/store/books/" + book.slug}>{book.checkoutUrl || hasDirectCommerce(book.slug) ? "Description + buy →" : "Book details →"}</a>
                     {hasDirectCommerce(book.slug) ? (
-                      <a className="book-buy" href={directCommerceUrl(book.slug)}>
+                      <a className="book-buy" href={purchaseReferralUrl(book.slug, "catalog", true)}>
                         Buy direct
                       </a>
                     ) : book.checkoutUrl ? (
-                      <a className="book-buy" href={book.slug === "till-we-meet" ? "/store/api/purchase/till-we-meet/catalog" : book.checkoutUrl} target="_blank" rel="noreferrer">
+                      <a className="book-buy" href={purchaseReferralUrl(book.slug, "catalog")} target="_blank" rel="noreferrer">
                         Buy through Lulu
                       </a>
                     ) : book.slug === "till-we-meet" ? <a className="book-details" href="mailto:EJFinkley@ConsonanceIntelligence.com?subject=Till%20We%20Meet%20availability">Ask about availability</a> : null}
