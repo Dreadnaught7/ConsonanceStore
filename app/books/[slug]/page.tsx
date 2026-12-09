@@ -107,7 +107,7 @@ export default function BookPage({ params }: { params: { slug: string } }) {
               </a>
               {book.checkoutUrl && <a
                 className="book-details"
-                href={book.checkoutUrl}
+                href={book.slug === "till-we-meet" ? "/store/api/purchase/till-we-meet/book" : book.checkoutUrl}
                 target="_blank"
                 rel="noreferrer"
               >
@@ -117,7 +117,7 @@ export default function BookPage({ params }: { params: { slug: string } }) {
           ) : book.checkoutUrl ? (
             <a
               className="product-buy"
-              href={book.checkoutUrl}
+              href={book.slug === "till-we-meet" ? "/store/api/purchase/till-we-meet/book" : book.checkoutUrl}
               target="_blank"
               rel="noreferrer"
             >

@@ -169,7 +169,7 @@ document.addEventListener("click", event => {
   try { url = new URL(target.href, location.href); } catch { return; }
   const sameSite = url.hostname === location.hostname ||
     (url.hostname.endsWith("consonanceintelligence.com") && location.hostname.endsWith("consonanceintelligence.com"));
-  const isBuy = /(^|\.)(stripe\.com|square\.site|squareup\.com|lulu\.com)$/.test(url.hostname) || /\/(checkout|buy|book)\//i.test(url.pathname) || /\b(buy|purchase|checkout)\b/i.test(target.textContent || "");
+  const isBuy = (sameSite && /^\/store\/api\/purchase\/till-we-meet\/(book|catalog)$/.test(url.pathname)) || /(^|\.)(stripe\.com|square\.site|squareup\.com|lulu\.com)$/.test(url.hostname) || /\/(checkout|buy|book)\//i.test(url.pathname) || /\b(buy|purchase|checkout)\b/i.test(target.textContent || "");
   const eventName = isBuy ? "purchase_click" : (sameSite ? "internal_click" : "outbound_click");
   send(eventName, {
     href: safePath(url.href),

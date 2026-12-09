@@ -195,7 +195,7 @@ export default function HomePage() {
                         Buy direct
                       </a>
                     ) : book.checkoutUrl ? (
-                      <a className="book-buy" href={book.checkoutUrl} target="_blank" rel="noreferrer">
+                      <a className="book-buy" href={book.slug === "till-we-meet" ? "/store/api/purchase/till-we-meet/catalog" : book.checkoutUrl} target="_blank" rel="noreferrer">
                         Buy through Lulu
                       </a>
                     ) : book.slug === "till-we-meet" ? <a className="book-details" href="mailto:EJFinkley@ConsonanceIntelligence.com?subject=Till%20We%20Meet%20availability">Ask about availability</a> : null}
