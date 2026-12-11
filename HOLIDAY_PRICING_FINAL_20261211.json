@@ -1,0 +1,143 @@
+{
+  "source": "Lulu public purchase API",
+  "target_usd": 10.99,
+  "verified_count": 17,
+  "rows": [
+    {
+      "slug": "what-we-keep",
+      "uuid": "ad1af7f6-f5b9-4bc4-858f-29c66efa43be",
+      "minimum": 10.37,
+      "public_price": 10.99,
+      "target": 10.99,
+      "qualified": true
+    },
+    {
+      "slug": "matriarch-bf1",
+      "uuid": "358275e0-e5a7-467d-8052-2aa72a9853d9",
+      "minimum": 11.96,
+      "public_price": 11.96,
+      "target": 11.96,
+      "qualified": true
+    },
+    {
+      "slug": "among-the-reeds",
+      "uuid": "d8f6368d-8b30-47b0-a1c5-2fd2f3cc1572",
+      "minimum": 11.24,
+      "public_price": 11.24,
+      "target": 11.24,
+      "qualified": true
+    },
+    {
+      "slug": "uncrossed",
+      "uuid": "202b723a-3291-4cac-89a7-c461febf3125",
+      "minimum": 10.57,
+      "public_price": 10.99,
+      "target": 10.99,
+      "qualified": true
+    },
+    {
+      "slug": "the-seven-suns-of-the-vnari-a-world-remembered-second-edition",
+      "uuid": "e3905c5c-07e3-4c96-903c-dbdb988ae65c",
+      "minimum": 11.86,
+      "public_price": 11.86,
+      "target": 11.86,
+      "qualified": true
+    },
+    {
+      "slug": "the-seven-suns-of-the-vnari-a-world-revealed-second-edition",
+      "uuid": "e191b418-a66a-48e4-a311-a2f05aa6be7c",
+      "minimum": 15.13,
+      "public_price": 15.13,
+      "target": 15.13,
+      "qualified": true
+    },
+    {
+      "slug": "the-seven-suns-of-the-vnari-a-world-awake-second-edition",
+      "uuid": "1da2d5a9-71ba-4d78-bd35-7db2d8ed7dab",
+      "minimum": 10.4,
+      "public_price": 10.99,
+      "target": 10.99,
+      "qualified": true
+    },
+    {
+      "slug": "before-the-bullet-target-black-messiah",
+      "uuid": "86177b14-2b3c-45eb-bccd-774f925f1911",
+      "minimum": 10.37,
+      "public_price": 10.99,
+      "target": 10.99,
+      "qualified": true
+    },
+    {
+      "slug": "who-are-we-book-two-the-human-ledger",
+      "uuid": "04519192-4cf0-464a-9a41-863e6db8dbea",
+      "minimum": 7.92,
+      "public_price": 10.99,
+      "target": 10.99,
+      "qualified": true
+    },
+    {
+      "slug": "before-the-bullet-the-means-they-feared",
+      "uuid": "4571577e-afab-488d-9a02-3fcfc68b4d54",
+      "minimum": 10.42,
+      "public_price": 10.99,
+      "target": 10.99,
+      "qualified": true
+    },
+    {
+      "slug": "before-the-bullet-a-dream-observed",
+      "uuid": "13ddeb0c-1c42-4a02-9f4d-ce20520b6ad8",
+      "minimum": 10.16,
+      "public_price": 10.99,
+      "target": 10.99,
+      "qualified": true
+    },
+    {
+      "slug": "who-are-we-book-one-the-record",
+      "uuid": "d8b832c3-6f2e-44e3-890f-1bd0777d6731",
+      "minimum": 14.36,
+      "public_price": 14.36,
+      "target": 14.36,
+      "qualified": true
+    },
+    {
+      "slug": "grounds-bed-stuy",
+      "uuid": "1fd61b1a-4d5b-48d2-bfc2-a32601be269b",
+      "minimum": 6.61,
+      "public_price": 10.99,
+      "target": 10.99,
+      "qualified": true
+    },
+    {
+      "slug": "the-resonance-method-second-edition",
+      "uuid": "c36f44ae-dc16-451e-86ad-99929d9c2186",
+      "minimum": 7.53,
+      "public_price": 10.99,
+      "target": 10.99,
+      "qualified": true
+    },
+    {
+      "slug": "grounds-harlem",
+      "uuid": "2e105102-6127-43b3-a019-9d0d2dbf9bf1",
+      "minimum": 6.51,
+      "public_price": 10.99,
+      "target": 10.99,
+      "qualified": true
+    },
+    {
+      "slug": "the-air-was-safe",
+      "uuid": "2fc771d6-ffc7-4421-b062-93f85aea265b",
+      "minimum": 6.35,
+      "public_price": 10.99,
+      "target": 10.99,
+      "qualified": true
+    },
+    {
+      "slug": "till-we-meet",
+      "uuid": "8a7ec2ff-de67-484f-854c-d03e7cb9cdd5",
+      "minimum": 10.09,
+      "public_price": 10.99,
+      "target": 10.99,
+      "qualified": true
+    }
+  ]
+}
