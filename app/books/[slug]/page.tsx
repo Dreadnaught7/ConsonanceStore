@@ -112,7 +112,7 @@ export default function BookPage({ params }: { params: { slug: string } }) {
                 target="_blank"
                 rel="noreferrer"
               >
-                {book.slug === "grounds-harlem" ? "Or buy through Lulu ($21.99)" : "Or buy through Lulu"} ↗
+                {"Or buy through Lulu"} ↗
               </a>}
             </div>
           ) : book.checkoutUrl ? (
