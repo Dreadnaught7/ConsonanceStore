@@ -46,6 +46,7 @@ export default function HomePage() {
   const progressRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    const holidayNow=Date.now(); if(holidayNow>=Date.parse('2026-12-11T00:00:00-05:00') && holidayNow<Date.parse('2027-01-01T00:00:00-05:00')) document.documentElement.dataset.consonanceHoliday='2026';
     const move = (event: PointerEvent) => {
       document.documentElement.style.setProperty("--mx", event.clientX + "px");
       document.documentElement.style.setProperty("--my", event.clientY + "px");
@@ -147,6 +148,7 @@ export default function HomePage() {
             <p className="eyebrow">FEATURED BOOKS</p>
             <h2>Different questions.<br />A richer conversation.</h2>
             <span className="catalog-label">CURRENT CATALOG</span>
+            <p className="holiday-sale-note">Holiday book sale &mdash; paperbacks from $10.99.</p>
           </div>
 
           <div className="book-list">
