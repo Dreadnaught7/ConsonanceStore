@@ -32,11 +32,121 @@
           "reason": "cover trim mismatch",
           "source": "Gmail 1a098580f3c4904e"
         }
-      ]
+      ],
+      "dashboard": "Login required; only public Share & Sell route verified"
     },
     "amazon_kdp": {
-      "status": "account_reconciliation_pending",
-      "verified": [],
+      "status": "bookshelf_verified_partial",
+      "verified": [
+        {
+          "slug": "a-world-awake-amazon",
+          "title": "A World Awake",
+          "format": "Paperback",
+          "asin": "B0HJ9XMJLV",
+          "dashboard_price_cents": 999,
+          "kdp_select": null,
+          "related_store_slug": "the-seven-suns-of-the-vnari-a-world-awake-second-edition"
+        },
+        {
+          "slug": "vnari-codex",
+          "title": "The V?Nari Codex",
+          "format": "Kindle eBook",
+          "asin": "B0HJMCP9JL",
+          "dashboard_price_cents": 1299,
+          "kdp_select": null,
+          "related_store_slug": null
+        },
+        {
+          "slug": "a-world-remembered-amazon",
+          "title": "A World Remembered",
+          "format": "Kindle eBook",
+          "asin": "B0HJLY3JHX",
+          "dashboard_price_cents": 1299,
+          "kdp_select": true,
+          "related_store_slug": "the-seven-suns-of-the-vnari-a-world-remembered-second-edition"
+        },
+        {
+          "slug": "a-world-remembered-amazon",
+          "title": "A World Remembered",
+          "format": "Paperback",
+          "asin": "B0HJBXTRCZ",
+          "dashboard_price_cents": 1899,
+          "kdp_select": null,
+          "related_store_slug": "the-seven-suns-of-the-vnari-a-world-remembered-second-edition"
+        },
+        {
+          "slug": "the-air-was-safe",
+          "title": "The Air Was Safe",
+          "format": "Kindle eBook",
+          "asin": "B0HJF1R4YZ",
+          "dashboard_price_cents": 1299,
+          "kdp_select": true,
+          "related_store_slug": "the-air-was-safe"
+        },
+        {
+          "slug": "the-hra-loop",
+          "title": "The HRA Loop",
+          "format": "Kindle eBook",
+          "asin": "B0HJFCQBRW",
+          "dashboard_price_cents": 1299,
+          "kdp_select": true,
+          "related_store_slug": null
+        },
+        {
+          "slug": "nyc-emergency-response-integrity-audit",
+          "title": "NYC Emergency Response Integrity Audit",
+          "format": "Kindle eBook",
+          "asin": "B0HJDQQDDF",
+          "dashboard_price_cents": 1299,
+          "kdp_select": true,
+          "related_store_slug": null
+        },
+        {
+          "slug": "nyc-emergency-response-integrity-audit",
+          "title": "NYC Emergency Response Integrity Audit",
+          "format": "Paperback",
+          "asin": "B0HJGQ22PW",
+          "dashboard_price_cents": 1499,
+          "kdp_select": null,
+          "related_store_slug": null
+        },
+        {
+          "slug": "a-world-awake-amazon",
+          "title": "A World Awake",
+          "format": "Kindle eBook",
+          "asin": "B0HJB6Y9C9",
+          "dashboard_price_cents": 1299,
+          "kdp_select": true,
+          "related_store_slug": "the-seven-suns-of-the-vnari-a-world-awake-second-edition"
+        },
+        {
+          "slug": "a-world-awake-amazon",
+          "title": "A World Awake",
+          "format": "Paperback",
+          "asin": "B0HJJY8L87",
+          "dashboard_price_cents": 999,
+          "kdp_select": null,
+          "related_store_slug": "the-seven-suns-of-the-vnari-a-world-awake-second-edition"
+        },
+        {
+          "slug": "a-world-remembered-amazon",
+          "title": "A World Remembered",
+          "format": "Kindle eBook",
+          "asin": "B0HJBGQ5CC",
+          "dashboard_price_cents": 1299,
+          "kdp_select": true,
+          "related_store_slug": "the-seven-suns-of-the-vnari-a-world-remembered-second-edition"
+        },
+        {
+          "slug": "a-world-remembered-amazon",
+          "title": "A World Remembered",
+          "format": "Paperback",
+          "asin": "B0HJBPWCN7",
+          "dashboard_price_cents": 1899,
+          "kdp_select": null,
+          "related_store_slug": "the-seven-suns-of-the-vnari-a-world-remembered-second-edition"
+        }
+      ],
       "candidate_print_isbns": [
         {
           "title": "A World Awake",
@@ -54,13 +164,13 @@
           "edition": "not reconciled"
         }
       ],
-      "source": "AbeBooks public listings; not KDP dashboard ownership or edition proof",
-      "kdp_select": null
+      "source": "Authenticated KDP Bookshelf UIAutomation observation 2026-12-13; retailer availability independently unverified; separate editions",
+      "kdp_select": "Title-specific values in verified rows; unknown is not clear"
     }
   },
   "sales_reporting": {
     "source_of_truth": "provider-issued sales and royalty reports; unique provider/report/period/edition keys; raw report immutable",
-    "amazon_kdp": null,
+    "amazon_kdp": "Awaiting actual provider report, not zero",
     "ingramspark": null,
     "lulu": "existing qualified order/redirect distinction",
     "rule": "Unknown is not zero. Referral is not sale."

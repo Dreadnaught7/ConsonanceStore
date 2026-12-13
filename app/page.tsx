@@ -1,6 +1,6 @@
-import { ingramReferral } from "@/lib/publishing-channels";
 // Deployment refresh: live Vercel sync
 "use client";
+import { ingramReferral } from "@/lib/publishing-channels";
 import { purchaseReferralUrl } from "@/lib/purchase-referrals";
 
 import React, { useEffect, useRef } from "react";
@@ -212,6 +212,7 @@ export default function HomePage() {
         </div>
       </section>
 
+      <section className="press-section" style={{padding:"1.5rem"}}><h2>Other publishing editions</h2><p>Explore additional Amazon Kindle and print listings, and IngramSpark distribution options. Retailer editions and prices may differ.</p><a className="book-details" href="/store/distribution">View publishing channels</a></section>
       <section className="lower-grid" id="about">
         <div className="city-panel apollo-panel">
           <div className="panel-overlay" />
