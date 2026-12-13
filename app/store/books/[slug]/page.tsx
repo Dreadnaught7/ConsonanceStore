@@ -1,3 +1,4 @@
+import { ingramReferral } from "@/lib/publishing-channels";
 import { purchaseReferralUrl } from "@/lib/purchase-referrals";
 import { notFound } from "next/navigation";
 import { getProduct, STORE_PRODUCTS } from "@/lib/catalog";
@@ -48,6 +49,7 @@ export default function BookPage({ params }: { params: { slug: string } }) {
             </div>
             <div className="book-detail-actions">
               {book.checkoutUrl && <BuyLink slug={book.slug} href={purchaseReferralUrl(book.slug, "book")} />}
+                  {ingramReferral(book.slug, "book") && <a className="book-details" href={ingramReferral(book.slug, "book")!} target="_blank" rel="noreferrer">IngramSpark paperback (retailer pricing) ?</a>}
               <span>{book.priceLabel}</span>
             </div>
             {uncrossed ? (

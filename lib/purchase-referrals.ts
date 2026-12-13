@@ -1,3 +1,4 @@
+import { verifiedIngramDestination } from "@/lib/publishing-channels";
 // Qualified Lulu product identities, 2026-12-09. Do not accept user-provided destinations.
 import { directCommerceUrl, hasDirectCommerce } from "@/lib/direct-commerce";
 import { getStoreProduct } from "@/lib/store-products";
@@ -25,6 +26,7 @@ const DIRECT_SLUGS = new Set(["who-are-we-book-one-the-record", "who-are-we-book
 
 export function qualifiedPurchaseDestination(slug: string, surface: string): string | null {
   if (!Object.prototype.hasOwnProperty.call(LULU_IDS, slug)) return null;
+  if (surface === "book-ingram" || surface === "catalog-ingram") return verifiedIngramDestination(slug);
   if (surface === "book-direct" || surface === "catalog-direct") {
     return DIRECT_SLUGS.has(slug) && hasDirectCommerce(slug) ? directCommerceUrl(slug) : null;
   }

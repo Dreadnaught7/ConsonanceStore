@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "checked_on": "2026-12-13",
+  "policy": "Only fixed, title/edition-verified provider links are public. Unknown sales, royalty, select exclusivity and distribution settings stay null. No automatic upload, repricing, or enrollment. Preserve existing Lulu routes.",
+  "providers": {
+    "lulu": {
+      "status": "integrated",
+      "storefront_titles": 17,
+      "source": "existing lib/purchase-referrals.ts"
+    },
+    "ingramspark": {
+      "status": "partial",
+      "verified": [
+        {
+          "slug": "before-the-bullet-target-black-messiah",
+          "isbn": "9798182772709",
+          "format": "paperback",
+          "public_url": "https://shop.ingramspark.com/b/084?params=RKYnzt5QU60MkKeAdl2VGUzQxClHzxYGly81oVqQnLS",
+          "source": "Gmail 1a0bb472a7dd3853; approval 1a0a27d478c74ece; live HTTP 200 title and ISBN match"
+        }
+      ],
+      "historical_holds": [
+        {
+          "title": "A World Awake",
+          "isbn": "9798182773430",
+          "reason": "cover safety area",
+          "source": "Gmail 1a0a1ebea881f419"
+        },
+        {
+          "title": "The Air Was Safe",
+          "isbn": "9798182770392",
+          "reason": "cover trim mismatch",
+          "source": "Gmail 1a098580f3c4904e"
+        }
+      ]
+    },
+    "amazon_kdp": {
+      "status": "account_reconciliation_pending",
+      "verified": [],
+      "candidate_print_isbns": [
+        {
+          "title": "A World Awake",
+          "isbn": "9798172676802",
+          "edition": "not reconciled"
+        },
+        {
+          "title": "A World Revealed",
+          "isbn": "9798173153593",
+          "edition": "not reconciled"
+        },
+        {
+          "title": "A World Remembered",
+          "isbn": "9798173137166",
+          "edition": "not reconciled"
+        }
+      ],
+      "source": "AbeBooks public listings; not KDP dashboard ownership or edition proof",
+      "kdp_select": null
+    }
+  },
+  "sales_reporting": {
+    "source_of_truth": "provider-issued sales and royalty reports; unique provider/report/period/edition keys; raw report immutable",
+    "amazon_kdp": null,
+    "ingramspark": null,
+    "lulu": "existing qualified order/redirect distinction",
+    "rule": "Unknown is not zero. Referral is not sale."
+  }
+}

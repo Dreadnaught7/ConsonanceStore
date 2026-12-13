@@ -1,3 +1,4 @@
+import { ingramReferral } from "@/lib/publishing-channels";
 // Deployment refresh: live Vercel sync
 "use client";
 import { purchaseReferralUrl } from "@/lib/purchase-referrals";
@@ -202,6 +203,7 @@ export default function HomePage() {
                         Buy through Lulu
                       </a>
                     ) : book.slug === "till-we-meet" ? <a className="book-details" href="mailto:EJFinkley@ConsonanceIntelligence.com?subject=Till%20We%20Meet%20availability">Ask about availability</a> : null}
+                  {ingramReferral(book.slug, "catalog") && <a className="book-details" href={ingramReferral(book.slug, "catalog")!} target="_blank" rel="noreferrer">IngramSpark paperback (retailer pricing) ?</a>}
                   </div>
                 </div>
               </article>
