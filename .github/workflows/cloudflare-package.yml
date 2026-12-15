@@ -1,0 +1,32 @@
+name: Cloudflare package (Linux)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out verified storefront source
+        uses: actions/checkout@v4
+      - name: Prepare Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Build Cloudflare Worker and static assets
+        run: npm run build:cloudflare
+      - name: Preserve deployable build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: consonance-cloudflare-worker
+          path: .open-next/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 2
