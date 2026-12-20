@@ -203,7 +203,7 @@ export default function HomePage() {
                         Buy through Lulu
                       </a>
                     ) : book.slug === "till-we-meet" ? <a className="book-details" href="mailto:EJFinkley@ConsonanceIntelligence.com?subject=Till%20We%20Meet%20availability">Ask about availability</a> : null}
-                  {ingramReferral(book.slug, "catalog") && <a className="book-details" href={ingramReferral(book.slug, "catalog")!} target="_blank" rel="noreferrer">IngramSpark paperback (retailer pricing) ?</a>}
+                  {ingramReferral(book.slug, "catalog") && <a className="book-details" href={ingramReferral(book.slug, "catalog")!} target="_blank" rel="noreferrer">IngramSpark hardback (retailer pricing) &rarr;</a>}
                   </div>
                 </div>
               </article>
@@ -274,6 +274,7 @@ export default function HomePage() {
           <nav>
             <a href="#books">Books</a>
             <a href="/store/about">About</a>
+            <a href="/store/order-help">Order help</a>
             <a href="https://consonanceintelligence.com/" target="_blank" rel="noreferrer">Intelligence ↗</a>
           </nav>
 

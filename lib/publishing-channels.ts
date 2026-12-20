@@ -20,7 +20,7 @@ export const amazonListings = [
   },
   {
     "slug": "vnari-codex",
-    "title": "The V?Nari Codex",
+    "title": "The V\u2019Nari Codex",
     "format": "Kindle eBook",
     "asin": "B0HJMCP9JL",
     "dashboard_price_cents": 1299,

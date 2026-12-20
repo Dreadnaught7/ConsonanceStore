@@ -129,7 +129,7 @@ export default function BookPage({ params }: { params: { slug: string } }) {
             <div><p>Ordering is temporarily paused while we verify the correct print edition. No payment is required to inquire.</p><a className="product-buy" href="mailto:EJFinkley@ConsonanceIntelligence.com?subject=Till%20We%20Meet%20availability">Ask about availability</a></div>
           ) : null}
           {hasAmazonRelated(book.slug) && <a className="book-details" href="/store/distribution">Related Amazon editions (may differ) ?</a>}
-                  {ingramReferral(book.slug, "book") && <a className="book-details" href={ingramReferral(book.slug, "book")!} target="_blank" rel="noreferrer">IngramSpark paperback (retailer pricing) ?</a>}
+                  {ingramReferral(book.slug, "book") && <a className="book-details" href={ingramReferral(book.slug, "book")!} target="_blank" rel="noreferrer">IngramSpark hardback (retailer pricing) &rarr;</a>}
         </div>
       </section>
       <script
