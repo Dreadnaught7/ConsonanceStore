@@ -1,0 +1,181 @@
+{
+    "schema_version":  1,
+    "checked_on":  "2026-12-20",
+    "policy":  "Only fixed, title/edition-verified provider links are public. Unknown sales, royalty, select exclusivity and distribution settings stay null. No automatic upload, repricing, or enrollment. Preserve existing Lulu routes.",
+    "providers":  {
+                      "lulu":  {
+                                   "status":  "integrated",
+                                   "storefront_titles":  17,
+                                   "source":  "existing lib/purchase-referrals.ts"
+                               },
+                      "ingramspark":  {
+                                          "status":  "partial",
+                                          "verified":  [
+                                                           {
+                                                               "slug":  "before-the-bullet-target-black-messiah",
+                                                               "isbn":  "9798182772709",
+                                                               "format":  "hardback",
+                                                               "public_url":  "https://shop.ingramspark.com/b/084?params=RKYnzt5QU60MkKeAdl2VGUzQxClHzxYGly81oVqQnLS",
+                                                               "source":  "2026-12-20 genuine live browser: title, HARDBACK, ISBN 9798182772709, 242 pages and USD 14.99 displayed; prior 2026-12-13 source retained. Shipping and tax not calculated; no purchase.",
+                                                               "page_count":  242,
+                                                               "observed_usd_price":  14.99
+                                                           }
+                                                       ],
+                                          "historical_holds":  [
+                                                                   {
+                                                                       "title":  "A World Awake",
+                                                                       "isbn":  "9798182773430",
+                                                                       "reason":  "cover safety area",
+                                                                       "source":  "Gmail 1a0a1ebea881f419"
+                                                                   },
+                                                                   {
+                                                                       "title":  "The Air Was Safe",
+                                                                       "isbn":  "9798182770392",
+                                                                       "reason":  "cover trim mismatch",
+                                                                       "source":  "Gmail 1a098580f3c4904e"
+                                                                   }
+                                                               ],
+                                          "dashboard":  "Login required; only public Share \u0026 Sell route verified"
+                                      },
+                      "amazon_kdp":  {
+                                         "status":  "bookshelf_verified_partial",
+                                         "verified":  [
+                                                          {
+                                                              "slug":  "a-world-awake-amazon",
+                                                              "title":  "A World Awake",
+                                                              "format":  "Paperback",
+                                                              "asin":  "B0HJ9XMJLV",
+                                                              "dashboard_price_cents":  999,
+                                                              "kdp_select":  null,
+                                                              "related_store_slug":  "the-seven-suns-of-the-vnari-a-world-awake-second-edition"
+                                                          },
+                                                          {
+                                                              "slug":  "vnari-codex",
+                                                              "title":  "The V?Nari Codex",
+                                                              "format":  "Kindle eBook",
+                                                              "asin":  "B0HJMCP9JL",
+                                                              "dashboard_price_cents":  1299,
+                                                              "kdp_select":  null,
+                                                              "related_store_slug":  null
+                                                          },
+                                                          {
+                                                              "slug":  "a-world-remembered-amazon",
+                                                              "title":  "A World Remembered",
+                                                              "format":  "Kindle eBook",
+                                                              "asin":  "B0HJLY3JHX",
+                                                              "dashboard_price_cents":  1299,
+                                                              "kdp_select":  true,
+                                                              "related_store_slug":  "the-seven-suns-of-the-vnari-a-world-remembered-second-edition"
+                                                          },
+                                                          {
+                                                              "slug":  "a-world-remembered-amazon",
+                                                              "title":  "A World Remembered",
+                                                              "format":  "Paperback",
+                                                              "asin":  "B0HJBXTRCZ",
+                                                              "dashboard_price_cents":  1899,
+                                                              "kdp_select":  null,
+                                                              "related_store_slug":  "the-seven-suns-of-the-vnari-a-world-remembered-second-edition"
+                                                          },
+                                                          {
+                                                              "slug":  "the-air-was-safe",
+                                                              "title":  "The Air Was Safe",
+                                                              "format":  "Kindle eBook",
+                                                              "asin":  "B0HJF1R4YZ",
+                                                              "dashboard_price_cents":  1299,
+                                                              "kdp_select":  true,
+                                                              "related_store_slug":  "the-air-was-safe"
+                                                          },
+                                                          {
+                                                              "slug":  "the-hra-loop",
+                                                              "title":  "The HRA Loop",
+                                                              "format":  "Kindle eBook",
+                                                              "asin":  "B0HJFCQBRW",
+                                                              "dashboard_price_cents":  1299,
+                                                              "kdp_select":  true,
+                                                              "related_store_slug":  null
+                                                          },
+                                                          {
+                                                              "slug":  "nyc-emergency-response-integrity-audit",
+                                                              "title":  "NYC Emergency Response Integrity Audit",
+                                                              "format":  "Kindle eBook",
+                                                              "asin":  "B0HJDQQDDF",
+                                                              "dashboard_price_cents":  1299,
+                                                              "kdp_select":  true,
+                                                              "related_store_slug":  null
+                                                          },
+                                                          {
+                                                              "slug":  "nyc-emergency-response-integrity-audit",
+                                                              "title":  "NYC Emergency Response Integrity Audit",
+                                                              "format":  "Paperback",
+                                                              "asin":  "B0HJGQ22PW",
+                                                              "dashboard_price_cents":  1499,
+                                                              "kdp_select":  null,
+                                                              "related_store_slug":  null
+                                                          },
+                                                          {
+                                                              "slug":  "a-world-awake-amazon",
+                                                              "title":  "A World Awake",
+                                                              "format":  "Kindle eBook",
+                                                              "asin":  "B0HJB6Y9C9",
+                                                              "dashboard_price_cents":  1299,
+                                                              "kdp_select":  true,
+                                                              "related_store_slug":  "the-seven-suns-of-the-vnari-a-world-awake-second-edition"
+                                                          },
+                                                          {
+                                                              "slug":  "a-world-awake-amazon",
+                                                              "title":  "A World Awake",
+                                                              "format":  "Paperback",
+                                                              "asin":  "B0HJJY8L87",
+                                                              "dashboard_price_cents":  999,
+                                                              "kdp_select":  null,
+                                                              "related_store_slug":  "the-seven-suns-of-the-vnari-a-world-awake-second-edition"
+                                                          },
+                                                          {
+                                                              "slug":  "a-world-remembered-amazon",
+                                                              "title":  "A World Remembered",
+                                                              "format":  "Kindle eBook",
+                                                              "asin":  "B0HJBGQ5CC",
+                                                              "dashboard_price_cents":  1299,
+                                                              "kdp_select":  true,
+                                                              "related_store_slug":  "the-seven-suns-of-the-vnari-a-world-remembered-second-edition"
+                                                          },
+                                                          {
+                                                              "slug":  "a-world-remembered-amazon",
+                                                              "title":  "A World Remembered",
+                                                              "format":  "Paperback",
+                                                              "asin":  "B0HJBPWCN7",
+                                                              "dashboard_price_cents":  1899,
+                                                              "kdp_select":  null,
+                                                              "related_store_slug":  "the-seven-suns-of-the-vnari-a-world-remembered-second-edition"
+                                                          }
+                                                      ],
+                                         "candidate_print_isbns":  [
+                                                                       {
+                                                                           "title":  "A World Awake",
+                                                                           "isbn":  "9798172676802",
+                                                                           "edition":  "not reconciled"
+                                                                       },
+                                                                       {
+                                                                           "title":  "A World Revealed",
+                                                                           "isbn":  "9798173153593",
+                                                                           "edition":  "not reconciled"
+                                                                       },
+                                                                       {
+                                                                           "title":  "A World Remembered",
+                                                                           "isbn":  "9798173137166",
+                                                                           "edition":  "not reconciled"
+                                                                       }
+                                                                   ],
+                                         "source":  "Authenticated KDP Bookshelf UIAutomation observation 2026-12-13; retailer availability independently unverified; separate editions",
+                                         "kdp_select":  "Title-specific values in verified rows; unknown is not clear"
+                                     }
+                  },
+    "sales_reporting":  {
+                            "source_of_truth":  "provider-issued sales and royalty reports; unique provider/report/period/edition keys; raw report immutable",
+                            "amazon_kdp":  "Awaiting actual provider report, not zero",
+                            "ingramspark":  null,
+                            "lulu":  "existing qualified order/redirect distinction",
+                            "rule":  "Unknown is not zero. Referral is not sale."
+                        },
+    "supersedes":  "publishing-channel-registry-20261213.json"
+}

@@ -50,7 +50,7 @@ export default function BookPage({ params }: { params: { slug: string } }) {
             <div className="book-detail-actions">
               {book.checkoutUrl && <BuyLink slug={book.slug} href={purchaseReferralUrl(book.slug, "book")} />}
                   {hasAmazonRelated(book.slug) && <a className="book-details" href="/store/distribution">Related Amazon editions (may differ) ?</a>}
-                  {ingramReferral(book.slug, "book") && <a className="book-details" href={ingramReferral(book.slug, "book")!} target="_blank" rel="noreferrer">IngramSpark paperback (retailer pricing) ?</a>}
+                  {ingramReferral(book.slug, "book") && <a className="book-details" href={ingramReferral(book.slug, "book")!} target="_blank" rel="noreferrer">IngramSpark hardback (retailer pricing) &rarr;</a>}
               <span>{book.priceLabel}</span>
             </div>
             {uncrossed ? (
